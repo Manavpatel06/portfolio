@@ -6,7 +6,7 @@ import { motion } from 'framer-motion';
 import Backdrop from './Backdrop';
 import Portrait from './Portrait';
 import { useGame } from './GameState';
-import { PASSES, COURSES, TIERS, HACKATHONS } from '../lib/content';
+import { PASSES, COURSES, TIERS, TOOLKIT, HACKATHONS } from '../lib/content';
 
 const rise = (i = 0) => ({
   initial: { opacity: 0, y: 16 },
@@ -74,73 +74,110 @@ function Textures() {
           </div>
         );
       })}
+
+      <div className="toolkit">
+        <h3 className="toolkit-head mono">Inventory · what I actually reach for</h3>
+        {TOOLKIT.map((t) => (
+          <div className="toolkit-row" key={t.group}>
+            <span className="toolkit-group mono">{t.group}</span>
+            <ul className="tags">
+              {t.items.map((i) => (
+                <li key={i}>{i}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
 
-function Lighting() {
+function HudCard({ h }) {
   return (
-    <div className="hud-cards">
-      {HACKATHONS.map((h) => (
-        <article className="hud-card" key={h.name} data-detect={`${h.name} · class: timed-build`}>
-          <div className="hud-top">
-            <h3>{h.name}</h3>
-            <span className="hud-clock">{h.clock}</span>
-          </div>
-          <p className="hud-obj mono">
-            <span className="obj-marker" /> objective — {h.objective}
-          </p>
-          <p className="hud-team mono">
-            {h.team} · {h.when}
-          </p>
-          <p className="hud-what">{h.what}</p>
-          {h.extra && <p className="hud-extra">{h.extra}</p>}
-          <ul className="tags">
-            {h.tags.map((t) => (
-              <li key={t}>{t}</li>
+    <article className="hud-card" data-detect={`${h.name} · class: timed-build`}>
+      <div className="hud-top">
+        <h3>{h.name}</h3>
+        <span className="hud-clock">{h.clock}</span>
+      </div>
+      {h.result === 'win' && <span className="win-tag mono">winner</span>}
+      <p className="hud-obj mono">
+        <span className="obj-marker" /> objective — {h.objective}
+      </p>
+      <p className="hud-team mono">
+        {h.team} · {h.when}
+      </p>
+      <p className="hud-what">{h.what}</p>
+      {h.extra && <p className="hud-extra">{h.extra}</p>}
+      <ul className="tags">
+        {h.tags.map((t) => (
+          <li key={t}>{t}</li>
+        ))}
+      </ul>
+      {h.href && (
+        <a className="repo-link" href={h.href} target="_blank" rel="noreferrer">
+          {h.linkLabel}
+        </a>
+      )}
+    </article>
+  );
+}
+
+function Lighting() {
+  const wins = HACKATHONS.filter((h) => h.result === 'win');
+  const rest = HACKATHONS.filter((h) => h.result !== 'win');
+  return (
+    <div className="hack-groups">
+      {wins.length > 0 && (
+        <section>
+          <h3 className="hack-head mono">
+            <span className="tier-dot tier-dot--live" />
+            Won
+            <span className="proj-count">{wins.length}</span>
+          </h3>
+          <div className="hud-cards">
+            {wins.map((h) => (
+              <HudCard h={h} key={h.name} />
             ))}
-          </ul>
-          {h.href && (
-            <a className="repo-link" href={h.href} target="_blank" rel="noreferrer">
-              {h.linkLabel}
-            </a>
-          )}
-        </article>
-      ))}
+          </div>
+        </section>
+      )}
+      {rest.length > 0 && (
+        <section>
+          <h3 className="hack-head mono">
+            <span className="tier-dot" />
+            Also entered
+          </h3>
+          <div className="hud-cards">
+            {rest.map((h) => (
+              <HudCard h={h} key={h.name} />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }
 
 function FinalFrame() {
+  const lanes = [
+    ['AI infrastructure', 'Retrieval, evaluation, and the pipelines the AI features run on.'],
+    ['IT infrastructure', 'Deployment, environments, and the plumbing that keeps the platform up.'],
+    ['CSI research', 'Sensing from Wi-Fi channel state information — what a room tells you without a camera in it.'],
+  ];
   return (
-    <div className="wava">
-      <p className="kicker">Wava · architecture</p>
-      <div className="wava-agents">
-        {['Understanding', 'Reasoning', 'Communication'].map((a) => (
-          <div className="wava-agent" key={a}>
-            <span className="wava-agent-name">{a}</span>
+    <div className="lanes">
+      <p className="kicker">Current scope</p>
+      <div className="lane-grid">
+        {lanes.map(([h, b]) => (
+          <div className="lane" key={h}>
+            <span className="lane-name display">{h}</span>
+            <p>{b}</p>
           </div>
         ))}
       </div>
-      <div className="wava-bus">shared graph memory</div>
-      <p className="wava-note hand">
-        Three stages you can test on their own, instead of one prompt that fails in ways you
-        can’t isolate.
+      <p className="lane-note hand">
+        Most of the specifics belong to the company, so they stay there.
       </p>
-      <div className="progress">
-        <div className="progress-track">
-          <motion.div
-            className="progress-fill"
-            initial={{ width: 0 }}
-            animate={{ width: '62%' }}
-            transition={{ delay: 0.8, duration: 0.9, ease: 'easeOut' }}
-          />
-        </div>
-        <p className="progress-label mono">
-          <span>still rendering…</span>
-          <span>term ends Dec 12</span>
-        </p>
-      </div>
     </div>
   );
 }
@@ -170,8 +207,7 @@ export default function PassDetail({ slug }) {
       <Backdrop kind={p.bg} />
 
       <aside className="pass-portrait" aria-hidden="true">
-        <Portrait from={Math.max(0, p.pass - 1)} to={p.pass} />
-        <p className="pass-portrait-cap mono">rendering · pass {p.n}</p>
+        <Portrait from={0} to={3} />
       </aside>
 
       <div className="pass-inner">
@@ -211,12 +247,9 @@ export default function PassDetail({ slug }) {
           </motion.div>
         )}
 
-        <motion.div className="unlock" {...rise(4)}>
-          <div className="unlock-art">
-            <Portrait pass={p.pass} />
-          </div>
+        <motion.div className="unlock unlock--flat" {...rise(4)}>
           <div className="unlock-copy">
-            <p className="kicker">{alreadyDone ? 'Layer rendered' : 'Layer unlocked'}</p>
+            <p className="kicker">{alreadyDone ? 'Ability held' : 'Ability gained'}</p>
             <p className="unlock-line display">{p.unlock.split(' — ')[0]}</p>
             <p className="unlock-sub">{p.unlock.split(' — ')[1]}</p>
           </div>

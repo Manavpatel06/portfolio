@@ -17,7 +17,7 @@ export function Hud() {
     <header className="hud-bar">
       {onHub ? (
         <span className="hud-id">
-          <b>manav.render()</b>
+          <b>MANAV PATEL</b>
         </span>
       ) : (
         <Link className="hud-id hud-back" href="/">

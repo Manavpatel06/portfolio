@@ -24,7 +24,9 @@ export default function Reticle() {
     const coarse = window.matchMedia('(hover: none), (pointer: coarse)').matches;
 
     // current + target geometry
-    const cur = { x: innerWidth / 2, y: innerHeight / 2, w: 150, h: 112 };
+    const FREE_W = 42;
+    const FREE_H = 42;
+    const cur = { x: innerWidth / 2, y: innerHeight / 2, w: FREE_W, h: FREE_H };
     const tgt = { ...cur };
     let text = '';
     let locked = null;
@@ -55,15 +57,17 @@ export default function Reticle() {
       tgt.y = top;
       tgt.w = Math.max(60, right - left);
       tgt.h = Math.max(48, bottom - top);
+      el.classList.add('locked');
       setLabel(`detected: ${node.dataset.detect}`);
     };
 
     const aimFree = (x, y) => {
-      tgt.w = 148;
-      tgt.h = 110;
+      tgt.w = FREE_W;
+      tgt.h = FREE_H;
       tgt.x = x - tgt.w / 2;
       tgt.y = y - tgt.h / 2;
-      setLabel('scanning · no target');
+      el.classList.remove('locked');
+      setLabel('');
     };
 
     const onMove = (e) => {
@@ -106,7 +110,8 @@ export default function Reticle() {
     };
 
     const tick = () => {
-      const k = reduced ? 1 : 0.18;
+      // tight enough to read as a cursor, loose enough to feel like a scope
+      const k = reduced ? 1 : locked ? 0.2 : 0.42;
       cur.x += (tgt.x - cur.x) * k;
       cur.y += (tgt.y - cur.y) * k;
       cur.w += (tgt.w - cur.w) * k;
@@ -140,12 +145,23 @@ export default function Reticle() {
     <div className="reticle" ref={boxRef} aria-hidden="true">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" width="100%" height="100%">
         <g fill="none" stroke="var(--acc)" strokeWidth="1" vectorEffect="non-scaling-stroke">
-          <path d="M0 14 V0 H14" />
-          <path d="M86 0 H100 V14" />
-          <path d="M100 86 V100 H86" />
-          <path d="M14 100 H0 V86" />
+          <path d="M0 22 V0 H22" />
+          <path d="M78 0 H100 V22" />
+          <path d="M100 78 V100 H78" />
+          <path d="M22 100 H0 V78" />
         </g>
       </svg>
+      <span className="reticle-cross" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 19 19" fill="none">
+          <g stroke="var(--acc)" strokeWidth="1.1" strokeLinecap="round">
+            <path d="M9.5 0.5 V5" />
+            <path d="M9.5 14 V18.5" />
+            <path d="M0.5 9.5 H5" />
+            <path d="M14 9.5 H18.5" />
+          </g>
+          <circle cx="9.5" cy="9.5" r="1.15" fill="var(--acc)" />
+        </svg>
+      </span>
       <span className="reticle-label" ref={labelRef} />
     </div>
   );

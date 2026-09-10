@@ -17,14 +17,13 @@ function Diff({ n }) {
 }
 
 export default function Hub() {
-  const { visited, pass, count, total, complete, ready } = useGame();
-  const ceiling = ready ? Math.max(1, pass) : 1;
+  const { visited, count, total, complete } = useGame();
 
   return (
     <main className="hub" id="main">
       <div className="hub-grid">
         <section className="hub-intro">
-          <p className="kicker">{PROFILE.handle} — pass select</p>
+          <p className="kicker">Pass select</p>
           <h1 className="display hub-title">
             MANAV <em>PATEL</em>
           </h1>
@@ -32,8 +31,8 @@ export default function Hub() {
           <p className="hub-blurb">{PROFILE.blurb}</p>
           <p className="hub-rule hand">
             {complete
-              ? 'Every pass rendered. The drawing is finished — and so is the tour.'
-              : 'Open a pass to render the next layer of the drawing. Four passes, four layers.'}
+              ? 'All four passes opened. You have seen the whole thing.'
+              : 'Four passes, four chapters. The drawing fills in as you scroll.'}
           </p>
           <div className="hub-meta">
             <span>{PROFILE.location}</span>
@@ -58,9 +57,9 @@ export default function Hub() {
         </section>
 
         <section className="hub-portrait" aria-hidden="true">
-          <Portrait from={0} to={ceiling} />
+          <Portrait from={0} to={3} />
           <p className="hub-portrait-cap mono">
-            render state · <b>{count}</b>/{total} passes · scroll to draw
+            scroll to render · <b>{count}</b>/{total} passes opened
           </p>
         </section>
       </div>

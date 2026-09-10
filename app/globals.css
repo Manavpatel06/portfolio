@@ -34,10 +34,10 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background-color: var(--paper);
-  background-image: linear-gradient(
-    transparent 27px, var(--rule) 27px, var(--rule) 28px, transparent 28px
-  );
-  background-size: 100% 28px;
+  background-image: url('/paper.webp');
+  background-size: 380px 380px;
+  background-repeat: repeat;
+  background-blend-mode: multiply;
   color: var(--graphite);
   font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 16px;
@@ -532,13 +532,30 @@ a { color: inherit; }
   opacity: 0; transition: opacity 200ms ease; will-change: transform;
 }
 .reticle.on { opacity: 1; }
-.reticle svg { display: block; overflow: visible; }
+.reticle > svg { display: block; overflow: visible; opacity: 0.6; transition: opacity 180ms ease; }
+.reticle.locked > svg { opacity: 1; }
+
+/* the crosshair itself keeps its size whatever the frame does */
+.reticle-cross {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  transition: opacity 180ms ease;
+}
+.reticle.locked .reticle-cross { opacity: 0.55; }
+
 .reticle-label {
   position: absolute; left: 6px; bottom: 6px; top: auto;
   background: var(--acc); color: #fff;
   font-family: var(--font-mono), monospace; font-size: 10.5px; letter-spacing: 0.05em;
   padding: 2px 7px; border-radius: 2px; white-space: nowrap;
   max-width: 76vw; overflow: hidden; text-overflow: ellipsis;
+  opacity: 0; transition: opacity 160ms ease;
+}
+.reticle.locked .reticle-label { opacity: 1; }
+
+/* the reticle IS the cursor on a fine pointer */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  html, body { cursor: none; }
+  a, button, [role='button'], summary, input, textarea, select, label { cursor: none; }
 }
 
 /* ---------- responsive ---------- */
@@ -678,3 +695,48 @@ a { color: inherit; }
 .sig-mark { margin: 26px 0 22px; max-width: 300px; color: var(--graphite); }
 .sig-name { display: block; font-size: 3.1rem; line-height: 0.95; letter-spacing: 0.01em; }
 .sig-rule { display: block; width: 100%; height: 14px; margin-top: 2px; opacity: 0.7; }
+
+/* ---------- toolkit (pass 02) ---------- */
+
+.toolkit { margin-top: 30px; border-top: 1px dashed var(--paper-3); padding-top: 22px; }
+.toolkit-head {
+  font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--pencil-lt); margin: 0 0 16px; font-weight: 500;
+}
+.toolkit-row {
+  display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 16px;
+  align-items: start; padding: 9px 0;
+}
+.toolkit-group { font-size: 11.5px; letter-spacing: 0.08em; color: var(--acc-ink); padding-top: 3px; }
+
+/* ---------- current scope lanes (pass 04) ---------- */
+
+.lanes { display: grid; gap: 14px; }
+.lane-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.lane {
+  border: 1.5px solid var(--paper-3); background: var(--paper-2);
+  padding: 16px 18px; display: grid; gap: 7px; align-content: start;
+}
+.lane-name { font-size: 21px; line-height: 1.05; }
+.lane p { margin: 0; font-size: 14.5px; color: var(--pencil); }
+.lane-note { font-size: 1.18rem; margin: 4px 0 0; color: var(--pencil); }
+
+.unlock--flat { grid-template-columns: minmax(0, 1fr) !important; }
+
+@media (max-width: 620px) {
+  .toolkit-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+}
+
+/* ---------- hackathon groups (pass 03) ---------- */
+
+.hack-groups { display: grid; gap: 30px; }
+.hack-head {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 11.5px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--pencil); margin: 0 0 14px; font-weight: 500;
+}
+.win-tag {
+  justify-self: start; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--paper); background: var(--acc-ink); padding: 2px 9px; border-radius: 2px;
+  margin: -4px 0 2px;
+}

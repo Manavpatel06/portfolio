@@ -62,10 +62,11 @@ export default function ContactPage() {
             </div>
 
             <p className="colophon mono">
-              Four render passes of one drawing, unlocked by exploring rather than scrolling.
-              The reticle is a nod to the face scanner that was my first real project. No
-              analytics, no cookies, no third-party scripts — the only thing stored is which
-              passes you opened, in your own browser.
+              One drawing in four render passes. It fills in as you scroll, and how far it
+              can get is set by how many passes you have opened. The reticle is a nod to the
+              face scanner that was my first real project. No analytics, no cookies, no
+              third-party scripts — the only thing stored is which passes you opened, in your
+              own browser.
             </p>
           </div>
 
