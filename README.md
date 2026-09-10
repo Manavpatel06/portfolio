@@ -1,237 +1,131 @@
-# Manav Patel - Modern Portfolio
+# Render Passes — Manav Patel's portfolio
 
-A modern, interactive portfolio website built with **Next.js**, **React**, **Tailwind CSS**, and **Framer Motion**. Features a unique dark theme design, smooth animations, and direct email contact functionality.
+A portfolio shaped like a game. The hub is a **pass select** screen; each of
+the four passes is its own page with its own genre treatment and its own
+animated background sketch. Opening a pass renders the next layer of the
+portrait — construction lines → linework → graphite → full colour — so the
+drawing finishes as you explore rather than as you scroll.
 
-## 🚀 Features
-
-- **Modern Dark Theme**: Unique, non-traditional dark design with purple, blue, and pink gradients
-- **Interactive Animations**: Smooth animations and hover effects using Framer Motion
-- **Responsive Design**: Fully responsive on mobile, tablet, and desktop
-- **Featured Projects**: Showcase your best computer vision and full-stack projects
-- **Skills Section**: Organized skill categories with interactive tags
-- **Publications**: Dedicated section for research and academic publications
-- **Contact Form**: Direct email contact functionality with backend integration
-- **Fast Performance**: Built with Next.js for optimal performance
-- **SEO Optimized**: Meta tags and structured data for better search visibility
-
-## 📋 Tech Stack
-
-- **Frontend**: Next.js 16, React 19, TypeScript
-- **Styling**: Tailwind CSS 4, Framer Motion
-- **Backend**: Node.js API routes
-- **Email**: Nodemailer (Gmail SMTP)
-- **Icons**: React Icons
-- **Deployment**: Vercel-ready
-
-## 🛠️ Installation & Setup
-
-### Prerequisites
-- Node.js (v18 or higher)
-- npm or yarn
-
-### 1. Clone and Install Dependencies
-
-```bash
-cd d:\Projects\Portfolio
-npm install
-```
-
-### 2. Configure Email (Optional for Contact Form)
-
-Create a `.env.local` file in the root directory:
-
-```bash
-cp .env.local.example .env.local
-```
-
-Update with your email credentials:
-
-```env
-EMAIL_USER=your-email@gmail.com
-EMAIL_PASSWORD=your-app-specific-password
-EMAIL_TO=manavpatel0606@gmail.com
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
-```
-
-**Note for Gmail:**
-- Use an [App Password](https://myaccount.google.com/apppasswords), not your regular password
-- Enable "Less secure app access" if needed
-
-### 3. Run Development Server
-
-```bash
-npm run dev
-```
-
-Visit `http://localhost:3000` to see your portfolio in action!
-
-## 📝 Customization Guide
-
-### Update Portfolio Data
-
-Edit `src/data/portfolio.ts` to customize:
-- **Projects**: Add/remove projects, update descriptions, GitHub links
-- **Skills**: Organize skills by category
-- **Publications**: Add your research papers
-- **Experience**: Update work experience
-- **Social Links**: Connect GitHub, LinkedIn, email
-
-### Customize Content
-
-**Hero Section** (`src/components/Hero.tsx`):
-- Change tagline and headline
-- Adjust social media links
-- Modify gradient colors
-
-**Projects Section** (`src/components/Projects.tsx`):
-- Update featured projects
-- Add project images (place in `/public/projects/`)
-- Modify styling and layout
-
-**Theme Colors**:
-- Edit `src/app/globals.css` for custom colors
-- Modify Tailwind config for additional customizations
-
-## 📬 Email Configuration
-
-The contact form uses Nodemailer with Gmail SMTP:
-
-1. **Enable 2-Step Verification** in your Gmail account
-2. **Create App Password**: [Google Account Settings](https://myaccount.google.com/apppasswords)
-3. **Add to `.env.local`**:
-   ```
-   EMAIL_USER=your-email@gmail.com
-   EMAIL_PASSWORD=your-16-char-app-password
-   EMAIL_TO=manavpatel0606@gmail.com
-   ```
-
-## 🚀 Deployment
-
-### Deploy to Vercel (Recommended)
-
-1. **Push to GitHub**:
-   ```bash
-   git add .
-   git commit -m "Initial commit"
-   git push origin main
-   ```
-
-2. **Connect to Vercel**:
-   - Go to [vercel.com](https://vercel.com)
-   - Click "New Project"
-   - Import your GitHub repository
-   - Add environment variables in Vercel dashboard
-
-3. **Environment Variables in Vercel**:
-   ```
-   EMAIL_USER=your-email@gmail.com
-   EMAIL_PASSWORD=your-app-password
-   EMAIL_TO=manavpatel0606@gmail.com
-   NEXT_PUBLIC_SITE_URL=https://your-domain.com
-   ```
-
-4. **Deploy**: Click "Deploy" - your portfolio is live!
-
-### Custom Domain
-
-In Vercel dashboard:
-1. Go to Settings → Domains
-2. Add your custom domain
-3. Update DNS records as shown
-
-## 📊 Project Structure
-
-```
-src/
-├── app/
-│   ├── api/
-│   │   └── email/          # Email API endpoint
-│   ├── layout.tsx          # Root layout
-│   ├── page.tsx            # Main portfolio page
-│   └── globals.css         # Global styles
-├── components/
-│   ├── Hero.tsx            # Hero section
-│   ├── Projects.tsx        # Projects showcase
-│   ├── Skills.tsx          # Skills section
-│   ├── Publications.tsx     # Publications
-│   ├── Contact.tsx         # Contact form
-│   ├── Navigation.tsx      # Navigation bar
-│   ├── Footer.tsx          # Footer
-│   ├── animations.tsx      # Animation components
-│   └── index.ts            # Component exports
-├── data/
-│   └── portfolio.ts        # Portfolio content
-├── hooks/
-│   └── useAnimations.ts    # Custom hooks
-└── public/                 # Static assets
-```
-
-## 🎨 Customization Tips
-
-### Colors
-- Primary: `#a855f7` (Purple)
-- Secondary: `#3b82f6` (Blue)
-- Accent: `#ec4899` (Pink)
-
-Modify in `src/app/globals.css` and component files.
-
-### Animations
-- Adjust timing in component `transition` props
-- Modify animation variants in `animations.tsx`
-- Change delay values for staggered animations
-
-### Typography
-- Font family: Geist (Google Fonts)
-- Modify in `src/app/layout.tsx`
-
-## 🔧 Troubleshooting
-
-**Build Error**: Clear `.next` folder
-```bash
-rm -r .next && npm run build
-```
-
-**Email not sending**: 
-- Check `.env.local` configuration
-- Verify App Password (not regular password)
-- Check email logs in Vercel
-
-**Styling issues**: 
-```bash
-npm run dev
-```
-Then hard refresh browser (Ctrl+Shift+R)
-
-## 📱 Mobile Optimization
-
-The portfolio is fully responsive. Test on multiple devices:
-
-```bash
-npm run dev
-# Visit on mobile: http://192.168.56.1:3000
-```
-
-## 🔐 Security Notes
-
-- Never commit `.env.local` to version control
-- Use environment variables for sensitive data
-- Validate email input on backend
-- Implement rate limiting for contact form
-
-## 📄 License
-
-This portfolio is open source and available under the MIT License.
-
-## 🤝 Support
-
-For questions or customization help, feel free to reach out at manavpatel0606@gmail.com
+Static Next.js. No database, no API routes, no server: it exports to plain
+files and runs on Vercel's free tier indefinitely.
 
 ---
 
-**Built with ❤️ using modern web technologies**
+## Run it
 
-## Deploy on Vercel
+```bash
+npm install
+npm run dev        # http://localhost:3000
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Build it
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run build      # static files land in ./out
+```
+
+`next.config.mjs` sets `output: 'export'`, so every route is prerendered to
+plain HTML.
+
+## Deploy it
+
+1. Push this folder to a GitHub repo.
+2. vercel.com → **Add New → Project** → import the repo.
+3. Framework preset: **Next.js**. Change nothing else.
+4. Deploy.
+
+No environment variables, no server runtime. Add your domain under
+**Project → Settings → Domains**.
+
+---
+
+## Routes
+
+| Route | What it is |
+| --- | --- |
+| `/` | Pass select — the hub, with the portrait at your current render state |
+| `/pass/wireframe` | Pass 01 · undergrad and the face scanner (retro CRT) |
+| `/pass/textures` | Pass 02 · the ASU skill tree |
+| `/pass/lighting` | Pass 03 · hackathons, as a timed-build HUD |
+| `/pass/final` | Pass 04 · HydraWav3 and the Wava rebuild |
+| `/margin` | Side quests — NOVA and Inkless |
+| `/contact` | End screen — signature and links |
+
+---
+
+## The game layer
+
+**Progress.** `components/GameState.jsx` keeps one list: which passes you've
+opened. It lives in `localStorage`, so it survives a reload and nothing leaves
+the browser. The HUD pips and the portrait both read from it, and the reset
+button appears once all four are done.
+
+**Rendering the portrait.** Each pass declares a `pass` number in
+`lib/content.js` (whole numbers show one layer, `2.6` sits partway between
+two). The hub shows the furthest layer you've unlocked.
+
+**Level load.** `LoadCurtain` in `components/Hud.jsx` covers the screen for
+about 600 ms on every route change with the pass name and a filling bar —
+short enough to read as a transition rather than a wait.
+
+**The reticle.** `components/Reticle.jsx` follows the cursor and snaps onto
+anything carrying `data-detect="label"`. On touch it locks onto whichever
+detectable thing is nearest the middle of the screen instead. Add
+`data-detect` to any element and it's picked up automatically.
+
+**Backgrounds.** `components/Backdrop.jsx` draws each level's subject on
+canvas rather than generic decoration: a face mesh with a scanning bar for the
+computer-vision chapter, a course constellation for the degree, a radar sweep
+for the timed builds, and three agents feeding a graph-memory field for the
+current role. All of them stop animating under `prefers-reduced-motion`.
+
+---
+
+## Where to edit things
+
+| I want to change… | Open |
+| --- | --- |
+| **Any text** — roles, courses, projects, links | `lib/content.js` |
+| Colours, type, spacing | `app/globals.css` (tokens in `:root`) |
+| The hub / pass select | `app/page.js` |
+| A pass page's layout | `components/PassDetail.jsx` |
+| Background sketches | `components/Backdrop.jsx` |
+| Title, description, social preview | `app/layout.js` |
+
+`lib/content.js` is the file to reach for first — almost everything you'd
+update after a new role or a shipped project is a string in there.
+
+### Adding a pass
+
+Add an entry to `PASSES` in `lib/content.js` with a `slug`, `pass` number and
+`bg`. The route generates itself — `app/pass/[slug]/page.js` builds one page
+per entry at build time.
+
+---
+
+## The portrait
+
+Four layers in `public/portrait/`:
+
+| File | Pass | What it is |
+| --- | --- | --- |
+| `pass0.svg` | 0 | Construction guides, measured off the real face |
+| `line.webp` | 1 | Line art, derived from the artwork's colour edges |
+| `tone.webp` | 2 | Three graphite tones |
+| `colour.webp` | 3 | The finished anime portrait |
+
+`line.webp` and `tone.webp` are CSS masks, not images, so their ink colour
+comes from `--graphite`. To swap the portrait, replace all four files at the
+same aspect ratio (1000 × 800).
+
+---
+
+## Notes
+
+- Fonts self-hosted through Fontsource — no Google request, no build-time
+  network dependency.
+- No analytics, no cookies, no third-party scripts.
+- `prefers-reduced-motion` stops the canvas animations, the reticle easing and
+  the level-list hover.
+- Roughly 155 KB of JavaScript on first load, including React and Framer
+  Motion.
