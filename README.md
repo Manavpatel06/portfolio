@@ -2,9 +2,9 @@
 
 A portfolio shaped like a game. The hub is a **pass select** screen; each of
 the four passes is its own page with its own genre treatment and its own
-animated background sketch. Opening a pass renders the next layer of the
-portrait — construction lines → linework → graphite → full colour — so the
-drawing finishes as you explore rather than as you scroll.
+animated background sketch. The portrait renders as you
+scroll — construction lines → linework → graphite → full colour — and how far
+it can get is set by how many passes you've opened.
 
 Static Next.js. No database, no API routes, no server: it exports to plain
 files and runs on Vercel's free tier indefinitely.
@@ -44,10 +44,12 @@ No environment variables, no server runtime. Add your domain under
 | Route | What it is |
 | --- | --- |
 | `/` | Pass select — the hub, with the portrait at your current render state |
-| `/pass/wireframe` | Pass 01 · undergrad and the face scanner (retro CRT) |
+| `/pass/wireframe` | Pass 01 · GRIET, the lab, and the face scanner |
 | `/pass/textures` | Pass 02 · the ASU skill tree |
 | `/pass/lighting` | Pass 03 · hackathons, as a timed-build HUD |
 | `/pass/final` | Pass 04 · HydraWav3 and the Wava rebuild |
+| `/projects` | Asset library — every project, grouped |
+| `/achievements` | Trophy case — patent, papers, record |
 | `/margin` | Side quests — NOVA and Inkless |
 | `/contact` | End screen — signature and links |
 
@@ -60,12 +62,13 @@ opened. It lives in `localStorage`, so it survives a reload and nothing leaves
 the browser. The HUD pips and the portrait both read from it, and the reset
 button appears once all four are done.
 
-**Rendering the portrait.** Each pass declares a `pass` number in
-`lib/content.js` (whole numbers show one layer, `2.6` sits partway between
-two). The hub shows the furthest layer you've unlocked.
+**Rendering the portrait.** `components/Portrait.jsx` takes `from` and `to`
+and interpolates between them on page scroll, so the drawing fills in as you
+read. On the hub, `to` is the furthest layer you've unlocked; on a pass page
+it runs from the previous layer to that pass's own.
 
 **Level load.** `LoadCurtain` in `components/Hud.jsx` covers the screen for
-about 600 ms on every route change with the pass name and a filling bar —
+about 330 ms on every route change with the pass name and a filling bar —
 short enough to read as a transition rather than a wait.
 
 **The reticle.** `components/Reticle.jsx` follows the cursor and snaps onto
@@ -109,14 +112,14 @@ Four layers in `public/portrait/`:
 
 | File | Pass | What it is |
 | --- | --- | --- |
-| `pass0.svg` | 0 | Construction guides, measured off the real face |
+| `pass0.svg` | 0 | Construction guides, measured off the portrait's own landmarks |
 | `line.webp` | 1 | Line art, derived from the artwork's colour edges |
 | `tone.webp` | 2 | Three graphite tones |
 | `colour.webp` | 3 | The finished anime portrait |
 
 `line.webp` and `tone.webp` are CSS masks, not images, so their ink colour
 comes from `--graphite`. To swap the portrait, replace all four files at the
-same aspect ratio (1000 × 800).
+same aspect ratio (1000 × 1000).
 
 ---
 

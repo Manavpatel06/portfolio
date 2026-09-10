@@ -59,9 +59,9 @@ export default function MarginPage() {
           transition={{ delay: 0.9 }}
           aria-label="Continue"
         >
-          <Link className="pass-nav-link" href="/pass/final/">
-            <span className="mono">← pass 04</span>
-            <span className="display">FINAL FRAME</span>
+          <Link className="pass-nav-link" href="/achievements/">
+            <span className="mono">← trophy case</span>
+            <span className="display">ACHIEVEMENTS</span>
           </Link>
           <Link className="pass-nav-link pass-nav-next" href="/contact/">
             <span className="mono">end screen →</span>

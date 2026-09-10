@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import Portrait from '../components/Portrait';
 import { useGame } from '../components/GameState';
-import { PASSES, PROFILE } from '../lib/content';
+import { PASSES, PROFILE, PROJECTS } from '../lib/content';
 
 function Diff({ n }) {
   return (
@@ -18,6 +18,7 @@ function Diff({ n }) {
 
 export default function Hub() {
   const { visited, pass, count, total, complete, ready } = useGame();
+  const ceiling = ready ? Math.max(1, pass) : 1;
 
   return (
     <main className="hub" id="main">
@@ -39,12 +40,27 @@ export default function Hub() {
             <span>M.S. Computer Science · ASU</span>
             <span>Software Developer · HydraWav3</span>
           </div>
+
+          <div className="hub-links">
+            <a className="link link--primary" href={`mailto:${PROFILE.email}`}>
+              email
+            </a>
+            <a className="link" href={PROFILE.github} target="_blank" rel="noreferrer">
+              GitHub
+            </a>
+            <a className="link" href={PROFILE.linkedin} target="_blank" rel="noreferrer">
+              LinkedIn
+            </a>
+            <a className="link" href={PROFILE.resume} target="_blank" rel="noreferrer">
+              résumé (PDF)
+            </a>
+          </div>
         </section>
 
         <section className="hub-portrait" aria-hidden="true">
-          <Portrait pass={ready ? pass : 0} />
+          <Portrait from={0} to={ceiling} />
           <p className="hub-portrait-cap mono">
-            render state · <b>{count}</b>/{total} passes
+            render state · <b>{count}</b>/{total} passes · scroll to draw
           </p>
         </section>
       </div>
@@ -99,6 +115,22 @@ export default function Hub() {
         </ul>
 
         <ul className="side-list">
+          <li>
+            <Link className="side" href="/projects/" data-detect="projects · class: inventory">
+              <span className="side-tag mono">inventory</span>
+              <span className="side-title display">ASSET LIBRARY</span>
+              <span className="side-sum">
+                {PROJECTS.length} projects — research, tools and the first bad one.
+              </span>
+            </Link>
+          </li>
+          <li>
+            <Link className="side" href="/achievements/" data-detect="achievements · class: trophy-case">
+              <span className="side-tag mono">trophy case</span>
+              <span className="side-title display">ACHIEVEMENTS</span>
+              <span className="side-sum">One patent, three papers, three hackathon wins.</span>
+            </Link>
+          </li>
           <li>
             <Link className="side" href="/margin/" data-detect="side quests · class: personal-builds">
               <span className="side-tag mono">side quests</span>

@@ -68,12 +68,14 @@ export function LoadCurtain() {
     const p = PASSES.find((x) => path?.includes(x.slug));
     if (path === '/' || path === '') setLabel('PASS SELECT');
     else if (p) setLabel(`PASS ${p.n} · ${p.title}`);
+    else if (path?.includes('projects')) setLabel('ASSET LIBRARY');
+    else if (path?.includes('achievements')) setLabel('ACHIEVEMENTS');
     else if (path?.includes('margin')) setLabel('MARGIN SKETCHES');
     else if (path?.includes('contact')) setLabel('SIGNATURE');
     else setLabel('LOADING');
 
     setShow(true);
-    const t = setTimeout(() => setShow(false), 620);
+    const t = setTimeout(() => setShow(false), 330);
     return () => clearTimeout(t);
   }, [path]);
 
@@ -85,7 +87,7 @@ export function LoadCurtain() {
           initial={{ opacity: 1 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.34, ease: 'easeOut' }}
+          transition={{ duration: 0.22, ease: 'easeOut' }}
         >
           <div className="curtain-inner">
             <p className="curtain-label">{label}</p>
@@ -94,7 +96,7 @@ export function LoadCurtain() {
                 className="curtain-fill"
                 initial={{ width: '4%' }}
                 animate={{ width: '100%' }}
-                transition={{ duration: 0.56, ease: 'easeInOut' }}
+                transition={{ duration: 0.32, ease: 'easeInOut' }}
               />
             </div>
             <p className="curtain-sub">rendering…</p>

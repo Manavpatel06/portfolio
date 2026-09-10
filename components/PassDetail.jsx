@@ -19,12 +19,28 @@ const rise = (i = 0) => ({
 function Wireframe() {
   return (
     <div className="retro">
-      <div className="crt">
-        <p className="crt-line">&gt; boot face_scanner.py</p>
-        <p className="crt-line">&gt; loading cascade… ok</p>
-        <p className="crt-line">&gt; frame 0001 · faces found: 1</p>
-        <p className="crt-line crt-live">&gt; lock acquired ▮</p>
-      </div>
+      <ul className="beats">
+        <li>
+          <span className="beat-y mono">2021</span>
+          <span className="beat-t">B.Tech begins at GRIET, Hyderabad</span>
+        </li>
+        <li>
+          <span className="beat-y mono">2022</span>
+          <span className="beat-t">First working build — the face and licence scanner</span>
+        </li>
+        <li>
+          <span className="beat-y mono">2022–25</span>
+          <span className="beat-t">Advanced Academic Center — detection research and mentoring</span>
+        </li>
+        <li>
+          <span className="beat-y mono">2024</span>
+          <span className="beat-t">Smart glasses: patent filed, first paper published</span>
+        </li>
+        <li>
+          <span className="beat-y mono">2025</span>
+          <span className="beat-t">Graduate, two more papers, leave for Arizona</span>
+        </li>
+      </ul>
       <p className="retro-note hand">
         The whole game, from the beginning: find the thing that matters, hold on to it.
       </p>
@@ -79,13 +95,6 @@ function Lighting() {
           </p>
           <p className="hud-what">{h.what}</p>
           {h.extra && <p className="hud-extra">{h.extra}</p>}
-          <div className="feed">
-            {h.feed.map((f, i) => (
-              <p key={f} className={i === h.feed.length - 1 ? 'feed-line feed-last' : 'feed-line'}>
-                {f}
-              </p>
-            ))}
-          </div>
           <ul className="tags">
             {h.tags.map((t) => (
               <li key={t}>{t}</li>
@@ -160,6 +169,11 @@ export default function PassDetail({ slug }) {
     <main className="pass" id="main">
       <Backdrop kind={p.bg} />
 
+      <aside className="pass-portrait" aria-hidden="true">
+        <Portrait from={Math.max(0, p.pass - 1)} to={p.pass} />
+        <p className="pass-portrait-cap mono">rendering · pass {p.n}</p>
+      </aside>
+
       <div className="pass-inner">
         <motion.header className="pass-head" {...rise(0)}>
           <p className="kicker">
@@ -223,9 +237,9 @@ export default function PassDetail({ slug }) {
               <span className="display">{next.title}</span>
             </Link>
           ) : (
-            <Link className="pass-nav-link pass-nav-next" href="/margin/">
-              <span className="mono">side quests →</span>
-              <span className="display">MARGIN SKETCHES</span>
+            <Link className="pass-nav-link pass-nav-next" href="/projects/">
+              <span className="mono">inventory →</span>
+              <span className="display">ASSET LIBRARY</span>
             </Link>
           )}
         </motion.nav>

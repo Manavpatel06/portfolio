@@ -15,12 +15,19 @@ import Shell from '../components/Shell';
 export const metadata = {
   title: { default: 'Manav Patel — Render Passes', template: '%s' },
   description:
-    'Software, machine learning and AI engineer. M.S. Computer Science at Arizona State, software developer at HydraWav3, building NOVA and Inkless on the side.',
+    'Computer vision, machine learning and software. M.S. Computer Science at Arizona State, software developer at HydraWav3. One patent, three papers, three hackathon wins.',
   openGraph: {
     title: 'Manav Patel — Render Passes',
     description:
-      'A portfolio that draws itself in four passes. Software, ML and AI engineering.',
+      'A portfolio that draws itself in four passes. Computer vision, ML and software.',
     type: 'website',
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Manav Patel' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Manav Patel — Render Passes',
+    description: 'A portfolio that draws itself in four passes.',
+    images: ['/og.png'],
   },
   robots: { index: true, follow: true },
 };
