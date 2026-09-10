@@ -736,7 +736,8 @@ a { color: inherit; }
   color: var(--pencil); margin: 0 0 14px; font-weight: 500;
 }
 .win-tag {
-  justify-self: start; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+  align-self: start; justify-self: start; width: max-content; display: inline-block;
+  font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
   color: var(--paper); background: var(--acc-ink); padding: 2px 9px; border-radius: 2px;
   margin: -4px 0 2px;
 }
